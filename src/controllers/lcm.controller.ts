@@ -4,11 +4,19 @@ export const calculateLCM = async (
   req: Request<{}, unknown, unknown, { x: string; y: string }>,
   res: Response,
 ) => {
+  const { x, y } = req.query;
+  if (
+    typeof x !== "string" ||
+    typeof y !== "string" ||
+    !x.trim() ||
+    !y.trim()
+  ) {
+    return res.status(200).send("NaN");
+  }
   try {
-    const { x, y } = req.query;
-    const xBig = BigInt(x);
-    const yBig = BigInt(y);
-    if (xBig <= 0n || yBig <= 0n) {
+    const xBig = BigInt(x.trim());
+    const yBig = BigInt(y.trim());
+    if (xBig < 0n || yBig < 0n) {
       return res.status(200).send("NaN");
     }
     const lcm = lcmBig(xBig, yBig);
