@@ -8,8 +8,8 @@ export const calculateLCM = async (
     const { x, y } = req.query;
     const xBig = BigInt(x);
     const yBig = BigInt(y);
-    if (xBig < 0n || yBig < 0n) {
-      return res.status(400).send("NaN");
+    if (xBig <= 0n || yBig <= 0n) {
+      return res.status(200).send("NaN");
     }
     const lcm = lcmBig(xBig, yBig);
     return res.status(200).send(lcm.toString());
