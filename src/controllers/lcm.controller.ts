@@ -1,30 +1,28 @@
 import { type Request, type Response } from "express";
 
+const NATURAL_NUMBER_REGEX = /^[1-9]\d*$/;
+
 export const calculateLCM = async (
   req: Request<{}, unknown, unknown, { x: string; y: string }>,
   res: Response,
 ) => {
+  res.type("text/plain");
   const { x, y } = req.query;
   if (
     typeof x !== "string" ||
     typeof y !== "string" ||
-    !x.trim() ||
-    !y.trim()
+    !NATURAL_NUMBER_REGEX.test(x) ||
+    !NATURAL_NUMBER_REGEX.test(y)
   ) {
     return res.status(200).send("NaN");
   }
   try {
     const xBig = BigInt(x.trim());
     const yBig = BigInt(y.trim());
-    if (xBig < 0n || yBig < 0n) {
-      return res.status(200).send("NaN");
-    }
     const lcm = lcmBig(xBig, yBig);
     return res.status(200).send(lcm.toString());
   } catch (error) {
-    return res
-      .status(500)
-      .json({ error: "No 'x' or 'y' query param provided." });
+    return res.status(500).send("NaN");
   }
 };
 
