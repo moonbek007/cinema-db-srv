@@ -2,6 +2,7 @@ export enum BaseEndpoints {
   MOVIES = "/api/movies",
   COLLECTIONS = "/api/collections",
   GENRES = "/api/genres",
+  LCM = "/api/lcm/oybek4ik_mamatov_00_mail_ru",
 }
 
 export enum MoviesEndpoints {

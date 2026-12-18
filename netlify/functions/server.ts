@@ -13,6 +13,7 @@ import serverless from "serverless-http";
 import moviesRouter from "../../src/routes/movies.js";
 import collectionsRouter from "../../src/routes/collections.js";
 import genresRouter from "../../src/routes/genres.js";
+import lcmRouter from "../../src/routes/lcm.js";
 
 import { redisClient } from "../../src/services/redisClient.service.js";
 import { BaseEndpoints, mongoDbURI } from "../../src/constants/constants.js";
@@ -73,6 +74,8 @@ app.use(BaseEndpoints.MOVIES, moviesRouter);
 app.use(BaseEndpoints.COLLECTIONS, collectionsRouter);
 
 app.use(BaseEndpoints.GENRES, genresRouter);
+
+app.use(BaseEndpoints.LCM, lcmRouter);
 
 const swaggerYaml = fs.readFileSync(
   path.join(process.cwd(), "swagger.yaml"),
